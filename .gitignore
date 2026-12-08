@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Tool caches and reports
+*_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Flask instance folder (database, local config with secrets)
+instance/
+*.sqlite

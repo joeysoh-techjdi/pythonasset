@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Assets{% endblock %}
+
+{% macro page_link(label, page, enabled) -%}
+  {% if enabled -%}
+    <a href="{{ list_url(page=page) }}" class="btn btn-small">{{ label }}</a>
+  {%- else -%}
+    <span class="btn btn-small" aria-disabled="true">{{ label }}</span>
+  {%- endif %}
+{%- endmacro %}
+
+{% block content %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="col-id">ID</th>
+          <th scope="col">Serial number</th>
+          {#- These sort the table when clicked: A to Z, then Z to A, then back
+              to ID order. aria-sort says how it is sorted. #}
+          {% for column, label in [("category", "Category"), ("brand", "Brand")] %}
+            <th scope="col"
+              {%- if query.sort == column %} aria-sort="{{ 'ascending' if query.order == 'asc' else 'descending' }}"{% endif %}>
+              <a href="{{ sort_url(column) }}" class="sort-link">{{ label }}</a>
+            </th>
+          {% endfor %}
+          <th scope="col">Held by</th>
+          <th scope="col">Description</th>
+          <th scope="col" class="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for asset in assets %}
+          <tr>
+            <td class="col-id">{{ asset.id }}</td>
+            <td class="col-text">{{ asset.serial_number }}</td>
+            <td>{{ asset.category.name if asset.category else "" }}</td>
+            <td>{{ asset.brand }}</td>
+            <td>
+              {%- if asset.holder -%}
+                {{ asset.holder.name }}{% if asset.holder.type == "employee" %} (on loan){% endif %}
+              {%- endif -%}
+            </td>
+            <td class="col-description">{{ asset.description or "" }}</td>
+            <td class="col-actions">
+              <a href="{{ url_for('web.edit_asset', asset_id=asset.id) }}" class="btn btn-small">Edit</a>
+              {#- tojson makes the text a safe JavaScript string; it needs the
+                  attribute in single quotes. #}
+              <form method="post" action="{{ url_for('web.delete_asset', asset_id=asset.id) }}" class="inline"
+                onsubmit='return confirm({{ ("Delete asset " ~ asset.serial_number ~ "?") | tojson }})'>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="version" value="{{ asset.version }}">
+                {% for key, value in return_fields.items() %}
+                  <input type="hidden" name="{{ key }}" value="{{ value }}">
+                {% endfor %}
+                <button type="submit" class="btn btn-small btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="message-row">No assets yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if total %}
+    <nav class="pagination" aria-label="Pages">
+      <p class="page-size">Rows per page:
+        {%- for size in (10, 20) %}
+          {% if size == query.page_size %}<strong>{{ size }}</strong>
+          {%- else %}<a href="{{ list_url(page_size=size, page=1) }}">{{ size }}</a>{% endif %}
+        {%- endfor %}
+      </p>
+      <p class="page-status">Showing {{ first }}–{{ last }} of {{ total }}</p>
+      <div class="page-buttons">
+        {{ page_link("First", 1, query.page > 1) }}
+        {{ page_link("Previous", query.page - 1, query.page > 1) }}
+        <span class="page-number">Page {{ query.page }} of {{ pages }}</span>
+        {{ page_link("Next", query.page + 1, query.page < pages) }}
+        {{ page_link("Last", pages, query.page < pages) }}
+      </div>
+    </nav>
+  {% endif %}
+{% endblock %}

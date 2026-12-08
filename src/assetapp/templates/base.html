@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} · Asset Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header class="page-header">
+      <h1><a href="{{ url_for('web.list_assets') }}">Asset Management</a></h1>
+      <nav class="header-actions" aria-label="Main">
+        <a href="{{ url_for('web.list_assets') }}" class="btn"
+          {%- if request.endpoint == 'web.list_assets' %} aria-current="page"{% endif %}>Assets</a>
+        <a href="{{ url_for('web.admin_home') }}" class="btn"
+          {%- if request.endpoint and request.endpoint.startswith('web.admin') %} aria-current="page"{% endif %}>Admin</a>
+        <a href="{{ url_for('web.new_asset') }}" class="btn btn-primary">+ Add asset</a>
+      </nav>
+    </header>
+    {% block tabs %}{% endblock %}
+    <main>
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="flash flash-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

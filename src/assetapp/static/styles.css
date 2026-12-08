@@ -1,0 +1,523 @@
+/* Started from the NestJS app's public/styles.css: system fonts, zebra rows,
+   dark-scheme support. The rules for its JavaScript dialogs and autocomplete
+   are gone; these pages are plain HTML forms. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f2f4f7;
+  --header-bg: #e9edf2;
+  --text: #1d2330;
+  --muted: #5b6475;
+  --border: #d5dbe3;
+  --primary: #2357c6;
+  --primary-hover: #1b47a4;
+  --primary-text: #ffffff;
+  --danger: #c4231b;
+  --danger-bg: #fdecea;
+  --success: #1d7a3e;
+  --success-bg: #e8f5ec;
+  --focus: #6b9cff;
+  --radius: 6px;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1b1f26;
+    --surface-alt: #222731;
+    --header-bg: #2a303b;
+    --text: #e6e9ef;
+    --muted: #9aa3b2;
+    --border: #353c48;
+    --primary: #4b7ff0;
+    --primary-hover: #6390f3;
+    --danger: #ff7a70;
+    --danger-bg: #3a1f1d;
+    --success: #6fd394;
+    --success-bg: #1b3325;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+}
+
+/* ------------------------------------------------------------ header */
+
+.page-header {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.page-header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.header-actions a[aria-current='page'] {
+  font-weight: 600;
+  border-color: var(--primary);
+}
+
+/* ------------------------------------------------------------ tabs (admin) */
+
+.tabs {
+  flex: none;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 1.5rem;
+  overflow-x: auto;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs a {
+  padding: 0.6rem 0.9rem;
+  margin-bottom: -1px; /* the current tab's line covers the border */
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tabs a:hover {
+  color: var(--text);
+}
+
+.tabs a[aria-current='page'] {
+  border-bottom-color: var(--primary);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tabs a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.section-header {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-header h2,
+.card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+/* ------------------------------------------------------------ flash messages */
+
+.flash {
+  flex: none;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius);
+}
+
+.flash-success {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.flash-error {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+/* ------------------------------------------------------------ buttons */
+
+.btn {
+  display: inline-block;
+  font: inherit;
+  text-decoration: none; /* links styled as buttons */
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--surface-alt);
+}
+
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* A First / Previous / Next / Last that does not apply on this page. */
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-small {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.875rem;
+}
+
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger-bg);
+}
+
+form.inline {
+  display: inline;
+}
+
+/* ------------------------------------------------------------ table */
+
+/* The table scrolls inside this box, so the header row can stay visible. */
+.table-wrap {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th,
+td {
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--header-bg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--surface-alt);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.col-id {
+  width: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-description,
+.col-text {
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+}
+
+.col-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.col-actions .btn + .btn,
+.col-actions .btn + form.inline {
+  margin-left: 0.4rem;
+}
+
+/* A header that sorts the table (Category, Brand): it looks like the others. */
+.sort-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sort-link:hover {
+  text-decoration: underline;
+}
+
+/* The arrow, drawn with borders so it is not part of the header's text: up
+   for A to Z, down for Z to A, and faint while the column is not sorted. */
+.sort-link::after {
+  content: '';
+  border-left: 0.3rem solid transparent;
+  border-right: 0.3rem solid transparent;
+  border-bottom: 0.4rem solid currentColor;
+  opacity: 0.3;
+}
+
+.sort-link:hover::after {
+  opacity: 0.6;
+}
+
+th[aria-sort] .sort-link::after {
+  opacity: 1;
+}
+
+th[aria-sort='descending'] .sort-link::after {
+  border-bottom: none;
+  border-top: 0.4rem solid currentColor;
+}
+
+td.message-row {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------ pagination */
+
+.pagination {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.page-size,
+.page-status {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-size a,
+.page-size strong {
+  margin-left: 0.4rem;
+}
+
+.page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.page-number {
+  padding: 0 0.4rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ errors */
+
+.error {
+  color: var(--danger);
+}
+
+.page-error {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--danger-bg);
+  border-radius: var(--radius);
+}
+
+.page-error p {
+  margin: 0;
+}
+
+.page-error p + p {
+  margin-top: 0.4rem;
+}
+
+.page-error a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------ forms */
+
+.card {
+  width: min(40rem, 100%);
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card h2 {
+  margin-bottom: 1.1rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.7rem 1rem;
+  align-items: start;
+}
+
+/* Lines the label up with its input when an error line sits under the input. */
+.fields label {
+  padding-top: 0.45rem;
+}
+
+.control {
+  min-width: 0;
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+}
+
+[aria-invalid='true'] {
+  border-color: var(--danger) !important;
+}
+
+[aria-invalid='true']:focus-visible {
+  outline-color: var(--danger);
+}
+
+.fields input,
+.fields select,
+.add-form input {
+  width: 100%;
+  font: inherit;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.required {
+  color: var(--danger);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+/* The admin pages' inline "Add" form. */
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.add-form .control {
+  width: 16rem;
+}
+
+.add-form label {
+  padding-top: 0.45rem;
+}
+
+@media (max-width: 560px) {
+  .page-header,
+  .tabs,
+  main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .fields label {
+    padding-top: 0;
+  }
+
+  .fields label:not(:first-child) {
+    margin-top: 0.5rem;
+  }
+}

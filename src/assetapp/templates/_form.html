@@ -1,0 +1,17 @@
+{#- Helpers for form fields. Import with context:
+    {% import "_form.html" as f with context %} #}
+
+{#- aria-invalid and aria-describedby for a field that has errors. #}
+{% macro invalid(name) -%}
+  {% if errors.get(name) %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}
+{%- endmacro %}
+
+{% macro field_errors(name) -%}
+  {% if errors.get(name) -%}
+    <p id="{{ name }}-error" class="error field-error">{{ errors[name] | join(" ") }}</p>
+  {%- endif %}
+{%- endmacro %}
+
+{% macro csrf() -%}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro %}

@@ -1,0 +1,6 @@
+<nav class="tabs" aria-label="Lists">
+  {% for tab in lists.values() %}
+    <a href="{{ url_for('web.admin_list', list_name=tab.slug) }}"
+      {%- if tab.slug == spec.slug %} aria-current="page"{% endif %}>{{ tab.title }}</a>
+  {% endfor %}
+</nav>

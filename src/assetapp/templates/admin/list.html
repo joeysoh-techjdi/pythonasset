@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "_form.html" as f with context %}
+{% block title %}{{ spec.title }}{% endblock %}
+{% block tabs %}{% include "admin/_tabs.html" %}{% endblock %}
+
+{% block content %}
+  <div class="section-header">
+    <h2>{{ spec.title }}</h2>
+    <form method="post" class="add-form" action="{{ url_for('web.admin_list', list_name=spec.slug) }}">
+      {{ f.csrf() }}
+      <label for="name">New {{ spec.label | lower }}</label>
+      <div class="control">
+        <input id="name" name="name" value="{{ values.name }}" required
+          maxlength="{{ spec.max_length }}" autocomplete="off"{{ f.invalid("name") }}>
+        {{ f.field_errors("name") }}
+      </div>
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+  </div>
+
+  {% if errors.get("_form") %}
+    <p class="error page-error" role="alert">{{ errors["_form"] | join(" ") }}</p>
+  {% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="col-id">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col" class="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td class="col-id">{{ item.id }}</td>
+            <td class="col-text">{{ item.name }}</td>
+            <td class="col-actions">
+              <a href="{{ url_for('web.admin_rename', list_name=spec.slug, item_id=item.id) }}" class="btn btn-small">Rename</a>
+              <form method="post" class="inline"
+                action="{{ url_for('web.admin_delete', list_name=spec.slug, item_id=item.id) }}"
+                onsubmit='return confirm({{ ("Delete " ~ spec.label | lower ~ " " ~ item.name ~ "?") | tojson }})'>
+                {{ f.csrf() }}
+                <button type="submit" class="btn btn-small btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="3" class="message-row">No {{ spec.title | lower }} yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

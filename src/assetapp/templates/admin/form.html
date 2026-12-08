@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "_form.html" as f with context %}
+{% block title %}Rename {{ spec.label | lower }}{% endblock %}
+{% block tabs %}{% include "admin/_tabs.html" %}{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>Rename {{ spec.label | lower }} {{ item.name }}</h2>
+
+    {% if errors.get("_form") %}
+      <p class="error page-error" role="alert">{{ errors["_form"] | join(" ") }}</p>
+    {% endif %}
+
+    <form method="post">
+      {{ f.csrf() }}
+      <div class="fields">
+        <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+        <div class="control">
+          <input id="name" name="name" value="{{ values.name }}" required
+            maxlength="{{ spec.max_length }}" autocomplete="off"{{ f.invalid("name") }}>
+          {{ f.field_errors("name") }}
+        </div>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('web.admin_list', list_name=spec.slug) }}" class="btn">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

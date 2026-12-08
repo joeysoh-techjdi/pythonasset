@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% import "_form.html" as f with context %}
+{% block title %}{{ "Edit asset" if asset_id else "Add asset" }}{% endblock %}
+{% block head %}
+  <script src="{{ url_for('static', filename='autocomplete.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>{{ "Edit asset " ~ asset_id if asset_id else "Add asset" }}</h2>
+
+    {% if errors.get("_form") %}
+      <div class="error page-error" role="alert">
+        {% for message in errors["_form"] %}<p>{{ message }}</p>{% endfor %}
+        {% if conflict %}
+          <p><a href="{{ url_for('web.edit_asset', asset_id=asset_id) }}">Load the latest version</a>
+            (the changes typed here will be lost).</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <form method="post">
+      {{ f.csrf() }}
+      {% if asset_id %}<input type="hidden" name="version" value="{{ values.version }}">{% endif %}
+
+      <div class="fields">
+        <label for="serial_number">Serial number <span class="required" aria-hidden="true">*</span></label>
+        <div class="control">
+          <input id="serial_number" name="serial_number" value="{{ values.serial_number }}"
+            required maxlength="100" autocomplete="off"{{ f.invalid("serial_number") }}>
+          {{ f.field_errors("serial_number") }}
+        </div>
+
+        <label for="category_id">Category <span class="required" aria-hidden="true">*</span></label>
+        <div class="control">
+          <select id="category_id" name="category_id" required{{ f.invalid("category_id") }}>
+            <option value="">Select a category…</option>
+            {% for category in categories %}
+              <option value="{{ category.id }}"
+                {%- if values.category_id == category.id | string %} selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+          </select>
+          {{ f.field_errors("category_id") }}
+        </div>
+
+        <label for="brand">Brand <span class="required" aria-hidden="true">*</span></label>
+        {#- Suggestions only: any other brand can be typed. autocomplete.js fills
+            in the best match as the user types; the options are best first. #}
+        <div class="control">
+          <input id="brand" name="brand" value="{{ values.brand }}" list="brand-suggestions"
+            data-autocomplete required maxlength="100" autocomplete="off"{{ f.invalid("brand") }}>
+          <datalist id="brand-suggestions">
+            {% for brand in brands %}<option value="{{ brand }}">{% endfor %}
+          </datalist>
+          {{ f.field_errors("brand") }}
+        </div>
+
+        {#- At a location, or on loan to an employee: "location:2" or "employee:1". #}
+        <label for="holder">Held by <span class="required" aria-hidden="true">*</span></label>
+        <div class="control">
+          <select id="holder" name="holder" required{{ f.invalid("holder") }}>
+            <option value="">Select a location or employee…</option>
+            {% for group, kind, holders in [("Locations", "location", locations), ("Employees (on loan)", "employee", employees)] %}
+              <optgroup label="{{ group }}">
+                {% for holder in holders %}
+                  {% set value = kind ~ ":" ~ holder.id %}
+                  <option value="{{ value }}"{% if values.holder == value %} selected{% endif %}>{{ holder.name }}</option>
+                {% endfor %}
+              </optgroup>
+            {% endfor %}
+          </select>
+          {{ f.field_errors("holder") }}
+        </div>
+
+        <label for="description">Description</label>
+        <div class="control">
+          <input id="description" name="description" value="{{ values.description }}"
+            maxlength="500"{{ f.invalid("description") }}>
+          {{ f.field_errors("description") }}
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ url_for('web.list_assets') }}" class="btn">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
